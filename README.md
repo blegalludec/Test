@@ -182,6 +182,12 @@ des mises à jour automatiques sur une copie de `rpm-ostreed.conf`.
 | `build-aux/flatpak/` | Manifeste Flatpak et sources Cargo hors ligne |
 | `data/` | Fichier .desktop, métadonnées AppStream, icônes, exemples |
 
+## Autre application du dépôt : Vocabulaire
+
+Le dossier [`vocabulaire/`](vocabulaire/README.md) contient une application
+éducative GNOME (Python, Flatpak) de révision du vocabulaire
+anglais ↔ français, avec un espace parents pour gérer les listes de mots.
+
 ## Licence
 
 GPL-3.0-or-later

@@ -1,0 +1,54 @@
+name: Vocabulaire
+
+on:
+  push:
+    paths:
+      - 'vocabulaire/**'
+      - '.github/workflows/vocabulaire.yml'
+  pull_request:
+    paths:
+      - 'vocabulaire/**'
+      - '.github/workflows/vocabulaire.yml'
+
+defaults:
+  run:
+    working-directory: vocabulaire
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dépendances GTK 4 / libadwaita
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 xvfb dbus x11-apps imagemagick
+      - name: Tests unitaires
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Test de l'interface (Xvfb)
+        env:
+          GTK_A11Y: none
+        run: >-
+          xvfb-run -a -s "-screen 0 1280x1024x24" dbus-run-session --
+          /usr/bin/python3 build-aux/screenshots.py "$RUNNER_TEMP/captures"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captures-vocabulaire
+          path: ${{ runner.temp }}/captures
+
+  flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valider .desktop et AppStream
+        run: |
+          desktop-file-validate data/io.github.blegalludec.Vocabulaire.desktop
+          appstreamcli validate --no-net data/io.github.blegalludec.Vocabulaire.metainfo.xml
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: vocabulaire.flatpak
+          manifest-path: vocabulaire/build-aux/flatpak/io.github.blegalludec.Vocabulaire.yml
+          cache-key: flatpak-builder-vocabulaire-${{ github.sha }}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#1c71d8"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffbe6f"/>
+      <stop offset="1" stop-color="#ff7800"/>
+    </linearGradient>
+  </defs>
+  <!-- bulle anglaise -->
+  <path d="M22 14h56a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H44l-16 14v-14h-6a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" fill="#1a5fb4"/>
+  <path d="M22 12h56a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H44l-16 14V70h-6a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z" fill="url(#back)"/>
+  <text x="50" y="54" font-family="Cantarell, sans-serif" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">Aa</text>
+  <!-- bulle française -->
+  <path d="M106 50H58a12 12 0 0 0-12 12v32a12 12 0 0 0 12 12h28l16 14v-14h4a12 12 0 0 0 12-12V62a12 12 0 0 0-12-12z" fill="#c64600"/>
+  <path d="M106 48H58a12 12 0 0 0-12 12v32a12 12 0 0 0 12 12h28l16 14v-14h4a12 12 0 0 0 12-12V60a12 12 0 0 0-12-12z" fill="url(#front)"/>
+  <text x="82" y="89" font-family="Cantarell, sans-serif" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">Éé</text>
+</svg>
