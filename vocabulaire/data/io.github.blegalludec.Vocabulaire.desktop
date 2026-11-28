@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Vocabulaire
+GenericName=Révision de vocabulaire
+Comment=Réviser ses mots d'anglais et de français
+Exec=vocabulaire
+Icon=io.github.blegalludec.Vocabulaire
+Terminal=false
+Categories=Education;Languages;GTK;
+Keywords=anglais;français;english;french;vocabulaire;mots;traduction;école;
+StartupNotify=true

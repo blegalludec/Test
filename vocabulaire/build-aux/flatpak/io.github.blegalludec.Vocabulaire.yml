@@ -1,0 +1,40 @@
+id: io.github.blegalludec.Vocabulaire
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: vocabulaire
+
+# Aucun accès aux fichiers personnels ni au réseau : les fichiers à importer
+# ou exporter passent par le portail de sélection de fichiers.
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+
+modules:
+  # Python 3 et PyGObject sont fournis par le runtime GNOME.
+  - name: vocabulaire
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/vocabulaire /app/bin/vocabulaire
+      - find src -name __pycache__ -prune -exec rm -rf {} +
+      - mkdir -p /app/share/vocabulaire
+      - cp -r src/vocabulaire /app/share/vocabulaire/
+      - python3 -m compileall -q /app/share/vocabulaire
+      - install -Dm644 data/io.github.blegalludec.Vocabulaire.desktop
+        /app/share/applications/io.github.blegalludec.Vocabulaire.desktop
+      - install -Dm644 data/io.github.blegalludec.Vocabulaire.metainfo.xml
+        /app/share/metainfo/io.github.blegalludec.Vocabulaire.metainfo.xml
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.blegalludec.Vocabulaire.svg
+        /app/share/icons/hicolor/scalable/apps/io.github.blegalludec.Vocabulaire.svg
+      - install -Dm644 data/icons/hicolor/symbolic/apps/io.github.blegalludec.Vocabulaire-symbolic.svg
+        /app/share/icons/hicolor/symbolic/apps/io.github.blegalludec.Vocabulaire-symbolic.svg
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .flatpak-builder
+          - build-dir
+          - repo
+          - data/screenshots

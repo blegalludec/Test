@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.blegalludec.Vocabulaire</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Vocabulaire</name>
+  <summary>Réviser ses mots d'anglais et de français</summary>
+  <developer id="io.github.blegalludec">
+    <name>blegalludec</name>
+  </developer>
+  <description>
+    <p>
+      Vocabulaire interroge les enfants à l'écrit sur des listes de mots
+      préparées par leurs parents : l'enfant voit un mot en anglais ou en
+      français et doit écrire sa traduction.
+    </p>
+    <ul>
+      <li>Interrogation de l'anglais vers le français, du français vers l'anglais, ou les deux</li>
+      <li>Correction immédiate, score et révision des erreurs</li>
+      <li>Tolérance réglable sur les accents et les articles</li>
+      <li>Espace parents protégé par mot de passe pour créer et modifier les listes</li>
+      <li>Import de listes depuis un fichier texte ou CSV, export en CSV</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.blegalludec.Vocabulaire.desktop</launchable>
+  <url type="homepage">https://github.com/blegalludec/Test</url>
+  <url type="bugtracker">https://github.com/blegalludec/Test/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Interrogation sur une liste de mots</caption>
+      <image>https://raw.githubusercontent.com/blegalludec/Test/main/vocabulaire/data/screenshots/quiz.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Choix de la liste</caption>
+      <image>https://raw.githubusercontent.com/blegalludec/Test/main/vocabulaire/data/screenshots/home.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Modification d'une liste dans l'espace parents</caption>
+      <image>https://raw.githubusercontent.com/blegalludec/Test/main/vocabulaire/data/screenshots/editor.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <categories>
+    <category>Education</category>
+    <category>Languages</category>
+  </categories>
+  <keywords>
+    <keyword>anglais</keyword>
+    <keyword>vocabulaire</keyword>
+    <keyword>traduction</keyword>
+    <keyword>english</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2026-11-28">
+      <description>
+        <p>Première version.</p>
+      </description>
+    </release>
+  </releases>
+</component>
