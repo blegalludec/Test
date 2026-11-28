@@ -16,7 +16,8 @@
     </p>
     <ul>
       <li>Interrogation de l'anglais vers le français, du français vers l'anglais, ou les deux</li>
-      <li>Correction immédiate, score et révision des erreurs</li>
+      <li>Correction immédiate et score final</li>
+      <li>Révision des erreurs ou nouvelle série dans le désordre</li>
       <li>Tolérance réglable sur les accents et les articles</li>
       <li>Espace parents protégé par mot de passe pour créer et modifier les listes</li>
       <li>Import de listes depuis un fichier texte ou CSV, export en CSV</li>
@@ -33,6 +34,10 @@
     <screenshot>
       <caption>Choix de la liste</caption>
       <image>https://raw.githubusercontent.com/blegalludec/Test/main/vocabulaire/data/screenshots/home.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Score à la fin de la série</caption>
+      <image>https://raw.githubusercontent.com/blegalludec/Test/main/vocabulaire/data/screenshots/results.png</image>
     </screenshot>
     <screenshot>
       <caption>Modification d'une liste dans l'espace parents</caption>

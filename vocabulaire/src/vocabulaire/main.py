@@ -16,6 +16,8 @@ CSS = """
 .quiz-word { font-size: 2.4em; font-weight: 800; }
 .quiz-entry { font-size: 1.4em; min-height: 52px; }
 .quiz-feedback { font-size: 1.15em; font-weight: 600; }
+.score-card { padding: 18px 48px; }
+.score-value { font-size: 3.2em; font-weight: 800; }
 """
 
 

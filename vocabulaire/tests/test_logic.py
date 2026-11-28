@@ -62,6 +62,28 @@ class QuizTest(unittest.TestCase):
         q = make_questions([Word("the cat", "le chat")], "fr-en")[0]
         self.assertEqual((q.prompt, q.target_lang), ("le chat", "en"))
 
+    def test_new_series_is_shuffled_differently(self):
+        words = [Word(f"w{i}", f"m{i}") for i in range(3)]
+        rng = random.Random(0)
+        previous = make_questions(words, "en-fr", rng)
+        for _ in range(50):
+            again = make_questions(words, "en-fr", rng, avoid=previous)
+            self.assertNotEqual([q.en for q in again], [q.en for q in previous])
+            self.assertEqual(sorted(q.en for q in again), ["w0", "w1", "w2"])
+            previous = again
+
+    def test_single_word_series(self):
+        words = [Word("cat", "chat")]
+        first = make_questions(words, "en-fr")
+        self.assertEqual(len(make_questions(words, "en-fr", avoid=first)), 1)
+
+    def test_percent(self):
+        quiz = Quiz(make_questions(self.words(), "en-fr"))
+        for _ in range(3):
+            quiz.submit("chat" if quiz.current.en == "the cat" else "x")
+            quiz.advance()
+        self.assertEqual((quiz.score, quiz.total, quiz.percent), (1, 3, 33))
+
     def test_double_submit(self):
         quiz = Quiz(make_questions(self.words(), "mixed"))
         quiz.submit("x")

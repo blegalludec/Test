@@ -112,7 +112,23 @@ class Answer:
     shown: str  # réponse attendue à afficher
 
 
-def make_questions(words, direction, rng=random):
+def _key(question):
+    return (question.en, question.fr, question.target_lang)
+
+
+def shuffle(questions, rng=random, avoid=None):
+    """Mélange les questions, sans reprendre l'ordre `avoid` de la série précédente."""
+    questions = list(questions)
+    previous = [_key(q) for q in avoid] if avoid else None
+    for _ in range(20):
+        rng.shuffle(questions)
+        if len(questions) < 2 or [_key(q) for q in questions] != previous:
+            break
+    return questions
+
+
+def make_questions(words, direction, rng=random, avoid=None):
+    """Questions d'une nouvelle série, dans le désordre."""
     questions = []
     for word in words:
         target = direction
@@ -122,8 +138,7 @@ def make_questions(words, direction, rng=random):
             questions.append(Question(display(word.en), word.fr, "fr", word.en, word.fr))
         else:
             questions.append(Question(display(word.fr), word.en, "en", word.en, word.fr))
-    rng.shuffle(questions)
-    return questions
+    return shuffle(questions, rng, avoid)
 
 
 class Quiz:
@@ -178,6 +193,9 @@ class Quiz:
 
     def retry(self, rng=random):
         """Nouvelle interrogation limitée aux erreurs, dans le même sens."""
-        questions = [a.question for a in self.mistakes()]
-        rng.shuffle(questions)
+        questions = shuffle([a.question for a in self.mistakes()], rng, self.questions)
         return Quiz(questions, self.strict_accents, self.optional_articles)
+
+    @property
+    def percent(self):
+        return round(100 * self.score / self.total) if self.total else 100

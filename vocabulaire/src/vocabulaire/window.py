@@ -80,6 +80,12 @@ class Window(Adw.ApplicationWindow):
         quiz = self.new_quiz(make_questions(wlist.words, self.direction))
         self.nav.push(QuizPage(self, wlist, quiz, retry=False))
 
+    def new_series(self, wlist, previous=None):
+        """Nouvelle série sur toute la liste, mélangée autrement que la précédente."""
+        avoid = previous.questions if previous else None
+        quiz = self.new_quiz(make_questions(wlist.words, self.direction, avoid=avoid))
+        self.show_quiz(wlist, quiz, retry=False)
+
     def show_quiz(self, wlist, quiz, retry):
         self.nav.replace([self.home, QuizPage(self, wlist, quiz, retry)])
 
@@ -312,6 +318,7 @@ class QuizPage(Adw.NavigationPage):
 class ResultsPage(Adw.NavigationPage):
     def __init__(self, win, wlist, quiz, retry, record):
         super().__init__(title="Résultat")
+        self.quiz = quiz
         score, total = quiz.score, quiz.total
         ratio = score / total if total else 1
         if ratio == 1:
@@ -322,31 +329,49 @@ class ResultsPage(Adw.NavigationPage):
             title = "Bien joué !"
         else:
             title = "Continue tes efforts !"
-        description = f"Tu as trouvé {mots(score)} sur {total}."
-        if record and not retry:
-            description += "\nNouveau meilleur score !"
         status = Adw.StatusPage(
             icon_name="starred-symbolic" if ratio >= 0.8 else f"{APP_ID}-symbolic",
-            title=title, description=description,
+            title=title,
         )
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
-        mistakes = quiz.mistakes()
 
+        # Score final, bien visible
+        score_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, halign=Gtk.Align.CENTER)
+        score_box.add_css_class("card")
+        score_box.add_css_class("score-card")
+        caption = Gtk.Label(label="Révision des erreurs" if retry else "Ton score")
+        caption.add_css_class("dim-label")
+        score_box.append(caption)
+        self.score_label = Gtk.Label(label=f"{score} / {total}")
+        self.score_label.add_css_class("score-value")
+        self.score_label.add_css_class("success" if ratio >= 0.8 else "warning" if ratio >= 0.5 else "error")
+        score_box.append(self.score_label)
+        detail = f"{quiz.percent} % de bonnes réponses"
+        if record and not retry:
+            detail += "\nNouveau meilleur score !"
+        detail_label = Gtk.Label(label=detail, justify=Gtk.Justification.CENTER)
+        score_box.append(detail_label)
+        box.append(score_box)
+
+        mistakes = quiz.mistakes()
         buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER)
+        self.new_series_button = pill("Nouvelle série dans le désordre", None if mistakes else "suggested-action")
+        self.new_series_button.set_tooltip_text("Toute la liste, avec les mots dans un nouvel ordre")
+        self.new_series_button.connect("clicked", lambda *_: win.new_series(wlist, quiz))
+        self.retry_button = None
         if mistakes:
-            again = pill("Revoir les erreurs", "suggested-action")
-            again.connect("clicked", lambda *_: win.show_quiz(wlist, quiz.retry(), True))
-            buttons.append(again)
-        restart = pill("Recommencer toute la liste")
-        restart.connect("clicked", lambda *_: win.show_quiz(
-            wlist, win.new_quiz(make_questions(wlist.words, win.direction)), False))
-        buttons.append(restart)
+            label = f"Revoir {'l’erreur' if len(mistakes) == 1 else f'les {len(mistakes)} erreurs'}"
+            self.retry_button = pill(label, "suggested-action")
+            self.retry_button.connect("clicked", lambda *_: win.show_quiz(wlist, quiz.retry(), True))
+            buttons.append(self.retry_button)
+        buttons.append(self.new_series_button)
         back = pill("Retour aux listes")
         back.add_css_class("flat")
         back.connect("clicked", lambda *_: win.nav.pop_to_page(win.home))
         buttons.append(back)
         box.append(buttons)
+
         if mistakes:
             group = Adw.PreferencesGroup(title="À revoir")
             for a in mistakes:
@@ -357,6 +382,9 @@ class ResultsPage(Adw.NavigationPage):
 
         status.set_child(Adw.Clamp(maximum_size=560, child=box))
         page_frame(self, status)
+        # Entrée relance directement : révision des erreurs, sinon nouvelle série.
+        default = self.retry_button or self.new_series_button
+        self.connect("shown", lambda *_: default.grab_focus())
 
 
 # --------------------------------------------------------------------------

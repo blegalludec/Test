@@ -31,6 +31,7 @@ from vocabulaire.window import (AdminPage, ListEditorPage, QuizPage, ResultsPage
 app = Application()
 steps = []
 errors = []
+state = {}
 
 
 def shot(name):
@@ -99,7 +100,27 @@ def quiz_finish():
 def results():
     page = visible()
     assert isinstance(page, ResultsPage), page
+    assert page.score_label.get_text() == "1 / 8", page.score_label.get_text()
     shot("results")
+    state["results"] = page
+
+
+@step
+def new_series():
+    page = state.pop("results")
+    old = [q.en for q in page.quiz.questions]
+    page.new_series_button.emit("clicked")
+    state["old_order"] = old
+
+
+@step
+def new_series_check():
+    page = visible()
+    assert isinstance(page, QuizPage) and not page.retry, page
+    new = [q.en for q in page.quiz.questions]
+    assert sorted(new) == sorted(state["old_order"]) and new != state["old_order"], (new, state["old_order"])
+    assert page.quiz.index == 0 and page.quiz.score == 0
+    print("nouvelle série mélangée :", new)
 
 
 @step
@@ -122,9 +143,6 @@ def admin_shot():
 def editor_shot():
     assert isinstance(visible(), ListEditorPage)
     shot("editor")
-
-
-state = {}
 
 
 @step

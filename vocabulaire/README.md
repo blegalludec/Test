@@ -7,9 +7,9 @@ vocabulaire **anglais ↔ français** aux enfants : un mot s'affiche, l'enfant
 Elle est distribuée au format **Flatpak** et fonctionne telle quelle sur
 **Fedora Silverblue**.
 
-| Choix de la liste | Interrogation | Espace parents |
-|---|---|---|
-| ![Accueil](data/screenshots/home.png) | ![Interrogation](data/screenshots/quiz.png) | ![Modification d'une liste](data/screenshots/editor.png) |
+| Choix de la liste | Interrogation | Score final | Espace parents |
+|---|---|---|---|
+| ![Accueil](data/screenshots/home.png) | ![Interrogation](data/screenshots/quiz.png) | ![Résultat](data/screenshots/results.png) | ![Modification d'une liste](data/screenshots/editor.png) |
 
 ## Fonctionnalités
 
@@ -20,8 +20,13 @@ Elle est distribuée au format **Flatpak** et fonctionne telle quelle sur
 - Réponse au clavier, correction immédiate (« Bravo », « Presque ! Attention
   aux accents », ou la bonne réponse), barre de progression et score.
 - Bouton « Je ne sais pas » pour voir la réponse.
-- À la fin : score, liste des mots à revoir, **révision des erreurs
-  seulement**, et meilleur score retenu pour chaque liste.
+- À la fin, **score affiché en grand** (par exemple « 6 / 8 », 75 % de
+  bonnes réponses), liste des mots à revoir et meilleur score retenu pour
+  chaque liste.
+- Puis, au choix : **revoir seulement les erreurs**, ou lancer une
+  **nouvelle série dans le désordre** : toute la liste est remélangée, et
+  l'ordre est toujours différent de celui de la série précédente. La touche
+  Entrée lance directement la suite.
 
 **Pour les parents** (bouton cadenas, protégé par mot de passe)
 
